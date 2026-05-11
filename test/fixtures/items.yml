@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  serial_number: MyString
+  office: one
+  custom_properties: 
+
+two:
+  name: MyString
+  description: MyText
+  serial_number: MyString
+  office: two
+  custom_properties: 
