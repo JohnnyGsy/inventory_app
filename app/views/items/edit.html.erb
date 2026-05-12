@@ -1,0 +1,30 @@
+<div class="max-w-3xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+  <div class="mb-8 flex items-center justify-between">
+    <div>
+      <nav class="flex mb-2" aria-label="Breadcrumb">
+        <ol class="flex items-center space-x-2 text-xs text-gray-500">
+          <li><%= link_to "Инвентарь", items_path, class: "hover:text-blue-600" %></li>
+          <li><span class="mx-2">/</span></li>
+          <li class="text-gray-800 font-medium">Редактирование</li>
+        </ol>
+      </nav>
+      <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Редактирование предмета</h1>
+    </div>
+    
+    <div class="flex space-x-3">
+      <%= link_to "Просмотр", @item, class: "inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none" %>
+    </div>
+  </div>
+
+  <div class="bg-white shadow-xl rounded-2xl border border-gray-100 overflow-hidden">
+    <div class="p-8">
+      <%= render "form", item: @item %>
+    </div>
+  </div>
+
+  <div class="mt-8 text-center">
+    <%= link_to items_path, class: "text-sm text-gray-500 hover:text-blue-600 flex items-center justify-center" do %>
+      <span class="mr-1">←</span> Вернуться к списку всех предметов
+    <% end %>
+  </div>
+</div>
