@@ -1,50 +1,63 @@
-<div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
-  <div class="sm:flex sm:items-center sm:justify-between mb-8">
-    <div class="sm:flex-auto">
-      <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Инвентаризация</h1>
+<div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 space-y-4 md:space-y-0">
+    <div class="flex-auto">
+      <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Інвентаризація</h1>
       <p class="mt-2 text-sm text-gray-600">
-        Управление предметами офиса: <span class="font-semibold text-gray-900"><%= current_user.office.name %></span>
+        Керування майном підрозділу: <span class="font-semibold text-blue-600"><%= current_user.unit.name %></span>
       </p>
     </div>
-    <div class="mt-4 sm:mt-0 sm:ml-16 sm:flex-none">
-      <%= link_to new_item_path, class: "inline-flex items-center justify-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto transition-colors" do %>
-        <span class="mr-2">+</span> Добавить предмет
+
+    <div class="flex items-center space-x-4">
+      <%= link_to new_item_path, class: "inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-bold rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-colors" do %>
+        <span class="mr-2">+</span> Додати предмет
+      <% end %>
+
+      <%= link_to destroy_user_session_path, data: { turbo_method: :delete }, class: "inline-flex items-center px-4 py-2 border border-red-200 text-sm font-medium rounded-lg text-red-600 bg-white hover:bg-red-50 hover:text-red-700 transition-colors shadow-sm" do %>
+        <span class="mr-2">🚪</span> Вийти
       <% end %>
     </div>
   </div>
 
-  <div class="mt-8 flex flex-col">
+  <div class="mt-4 flex flex-col">
     <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
       <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
         <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 rounded-xl border border-gray-100">
           <table class="min-w-full divide-y divide-gray-300 bg-white">
             <thead class="bg-gray-50">
               <tr>
-                <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider sm:pl-6">Наименование</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">S/N</th>
-                <th scope="col" class="px-3 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Офис</th>
-                <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Действия</th>
+                <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider sm:pl-6">Найменування</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Серійний номер</th>
+                <th scope="col" class="px-3 py-3.5 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Підрозділ</th>
+                <th scope="col" class="relative py-3.5 pl-3 pr-4 sm:pr-6 text-right text-xs font-bold text-gray-500 uppercase tracking-wider">Дії</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-200 bg-white">
-              <% @items.each do |item| %>
-                <tr class="hover:bg-gray-50 transition-colors">
-                  <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">
-                    <%= link_to item.name, item, class: "text-blue-600 hover:text-blue-900" %>
-                  </td>
-                  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 font-mono">
-                    <%= item.serial_number %>
-                  </td>
-                  <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-800">
-                      <%= item.office.name %>
-                    </span>
-                  </td>
-                  <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 space-x-3">
-                    <%= link_to "Просмотр", item, class: "text-gray-600 hover:text-gray-900" %>
-                    <% if policy(item).edit? %>
-                      <%= link_to "Ред.", edit_item_path(item), class: "text-blue-600 hover:text-blue-900 font-bold" %>
-                    <% end %>
+              <% if @items.any? %>
+                <% @items.each do |item| %>
+                  <tr class="hover:bg-gray-50 transition-colors group">
+                    <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-semibold text-gray-900 sm:pl-6">
+                      <%= link_to item.name, item, class: "text-blue-600 hover:text-blue-800" %>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500 font-mono">
+                      <%= item.serial_number %>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-stone-100 text-stone-800">
+                        <%= item.unit.name %>
+                      </span>
+                    </td>
+                    <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6 space-x-3">
+                      <%= link_to "Перегляд", item, class: "text-gray-600 hover:text-gray-900" %>
+                      <% if policy(item).edit? %>
+                        <%= link_to "Ред.", edit_item_path(item), class: "text-blue-600 hover:text-blue-900 font-bold" %>
+                      <% end %>
+                    </td>
+                  </tr>
+                <% end %>
+              <% else %>
+                <tr>
+                  <td colspan="4" class="py-12 text-center text-gray-500 italic text-sm">
+                    Наразі в цьому підрозділі немає зареєстрованих предметів.
                   </td>
                 </tr>
               <% end %>

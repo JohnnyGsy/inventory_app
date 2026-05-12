@@ -3,8 +3,10 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
-  belongs_to :office
 
-  # 0 - обычный пользователь, 1 - администратор (главный офис)
-  enum :role, { user: 0, admin: 1 }
+  # Зв'язок з підрозділом (раніше був :office)
+  belongs_to :unit
+
+  # Швидка перевірка, чи належить користувач до головного офісу
+  delegate :main?, to: :unit, allow_nil: true
 end

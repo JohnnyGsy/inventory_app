@@ -1,29 +1,42 @@
 class ItemPolicy < ApplicationPolicy
-  # Кто какие предметы видит в списке
   class Scope < Scope
     def resolve
-      if user.admin? && user.office.main_office?
-        scope.all # Главный офис видит всё
+      # Якщо користувач з головного підрозділу — бачить усі предмети в системі
+      if user.unit.main?
+        scope.all
       else
-        scope.where(office: user.office) # Филиал видит только своё
+        # Якщо з філії — бачить тільки предмети свого підрозділу
+        scope.where(unit_id: user.unit_id)
       end
     end
   end
 
   def show?
-    true # Посмотреть детали может любой авторизованный
+    # Дозволено, якщо це предмет підрозділу користувача АБО користувач з головного офісу
+    user.unit.main? || record.unit_id == user.unit_id
   end
 
   def create?
-    true # Создавать могут все
+    # Створювати предмети можуть усі авторизовані користувачі (для свого підрозділу)
+    true
+  end
+
+  def new?
+    create?
   end
 
   def update?
-    # РЕДАКТИРОВАНИЕ: только если пользователь админ из главного офиса
-    user.admin? && user.office.main_office?
+    # Редагувати може головний офіс АБО працівник того підрозділу, якому належить предмет
+    user.unit.main? || record.unit_id == user.unit_id
+  end
+
+  def edit?
+    update?
   end
 
   def destroy?
-    update? # Удаление разрешим тем же, кто может редактировать
+    # Видаляти майно може тільки головний офіс або адміністратор підрозділу
+    # (Тут можна додати додаткову перевірку на роль user.admin?)
+    user.unit.main? || record.unit_id == user.unit_id
   end
 end

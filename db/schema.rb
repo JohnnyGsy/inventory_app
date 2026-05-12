@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_11_055529) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_12_055858) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -19,16 +19,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_11_055529) do
     t.jsonb "custom_properties", default: {}
     t.text "description"
     t.string "name"
-    t.bigint "office_id", null: false
     t.string "serial_number"
+    t.bigint "unit_id", null: false
     t.datetime "updated_at", null: false
-    t.index ["office_id"], name: "index_items_on_office_id"
+    t.index ["unit_id"], name: "index_items_on_unit_id"
   end
 
-  create_table "offices", force: :cascade do |t|
+  create_table "units", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name"
-    t.integer "office_type", default: 0
+    t.integer "unit_type", default: 0
     t.datetime "updated_at", null: false
   end
 
@@ -36,17 +36,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_11_055529) do
     t.datetime "created_at", null: false
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
-    t.bigint "office_id", null: false
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
     t.integer "role", default: 0
+    t.bigint "unit_id", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["office_id"], name: "index_users_on_office_id"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["unit_id"], name: "index_users_on_unit_id"
   end
 
-  add_foreign_key "items", "offices"
-  add_foreign_key "users", "offices"
+  add_foreign_key "items", "units"
+  add_foreign_key "users", "units"
 end

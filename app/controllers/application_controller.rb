@@ -12,7 +12,7 @@ class ApplicationController < ActionController::Base
   protected
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:office_id])
-    devise_parameter_sanitizer.permit(:account_update, keys: [:office_id])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:unit_id])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:unit_id])
   end
 end
